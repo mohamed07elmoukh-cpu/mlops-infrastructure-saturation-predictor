@@ -1,0 +1,38 @@
+{
+  "registered_model": "server_cpu_saturation_15min",
+  "alias_at_export": "champion",
+  "version": 2,
+  "run_id": "6160c276a60f4e51b7fef426e62af69f",
+  "model_type": "Logistic Regression",
+  "training_git_commit": "aab3a2d3d3f95891f4de1a5bc7b3c6e1b1d482ef",
+  "features": [
+    "cpu_usage",
+    "ram_usage",
+    "disk_usage",
+    "requests_per_sec",
+    "latency_ms",
+    "cpu_trend"
+  ],
+  "threshold": 0.9597890606962081,
+  "model_sha256": "a7e6cc67f6f479e17f3019541f97f3d4f0554dba740ff17277fe8a2926e80828",
+  "dataset_versions": {
+    "train": {
+      "path": "data/processed/train.csv",
+      "sha256": "0306696bd38e2bf46795aacf7e55c956194ef1a4a34f56163c1735bc9b54a45a",
+      "dvc_md5": "06b93c508bfbe987624ea2acb2a0a2f1",
+      "rows": 6035
+    },
+    "validation": {
+      "path": "data/processed/validation.csv",
+      "sha256": "ba7d5d5f83ce0caee51218f397cce09512569051dd653a93c885b3b232876478",
+      "dvc_md5": "454ba77a1f32932862c3a9f71ddb7c26",
+      "rows": 1293
+    },
+    "test": {
+      "path": "data/processed/test.csv",
+      "sha256": "869c4b2376a8e8125e0193717484f61c667c50c7f2df56df9b954478f5111e32",
+      "dvc_md5": "39f499fbcc40f8500725744b2b73e330",
+      "rows": 1294
+    }
+  }
+}

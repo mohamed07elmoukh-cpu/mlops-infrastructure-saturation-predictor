@@ -1,0 +1,14 @@
+.git/
+.dvc/
+.pytest_cache/
+**/__pycache__/
+data/
+docs/
+models/
+reports/
+tests/
+state/
+mlruns/
+mlartifacts/
+mlflow.db
+*.pyc
