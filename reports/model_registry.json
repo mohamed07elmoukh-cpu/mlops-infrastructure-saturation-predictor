@@ -1,0 +1,35 @@
+{
+  "registered_model": "server_cpu_saturation_15min",
+  "tracking_store": "mlflow.db",
+  "artifact_store": "mlartifacts/",
+  "aliases": {
+    "candidate": 3,
+    "champion": 2
+  },
+  "versions": [
+    {
+      "version": 1,
+      "run_id": "2b2670ff70b747adbd757e3b688e288b",
+      "model_type": "Logistic Regression",
+      "threshold": 0.9597890606962081,
+      "training_git_commit": "b13cb15c8ea487c8df4d9808b7c2eac3d328f974",
+      "train_dvc_md5": "06b93c508bfbe987624ea2acb2a0a2f1"
+    },
+    {
+      "version": 2,
+      "run_id": "6160c276a60f4e51b7fef426e62af69f",
+      "model_type": "Logistic Regression",
+      "threshold": 0.9597890606962081,
+      "training_git_commit": "aab3a2d3d3f95891f4de1a5bc7b3c6e1b1d482ef",
+      "train_dvc_md5": "06b93c508bfbe987624ea2acb2a0a2f1"
+    },
+    {
+      "version": 3,
+      "run_id": "f818d85c8fd14a3eb75e99ee0618f361",
+      "model_type": "Random Forest",
+      "threshold": 0.610038650359405,
+      "training_git_commit": "aab3a2d3d3f95891f4de1a5bc7b3c6e1b1d482ef",
+      "train_dvc_md5": "06b93c508bfbe987624ea2acb2a0a2f1"
+    }
+  ]
+}
