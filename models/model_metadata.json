@@ -1,0 +1,34 @@
+{
+  "selected_model": "Logistic Regression",
+  "run_id": "2b2670ff70b747adbd757e3b688e288b",
+  "threshold": 0.9597890606962081,
+  "features": [
+    "cpu_usage",
+    "ram_usage",
+    "disk_usage",
+    "requests_per_sec",
+    "latency_ms",
+    "cpu_trend"
+  ],
+  "dataset_versions": {
+    "train": {
+      "path": "data/processed/train.csv",
+      "sha256": "0306696bd38e2bf46795aacf7e55c956194ef1a4a34f56163c1735bc9b54a45a",
+      "dvc_md5": "06b93c508bfbe987624ea2acb2a0a2f1",
+      "rows": 6035
+    },
+    "validation": {
+      "path": "data/processed/validation.csv",
+      "sha256": "ba7d5d5f83ce0caee51218f397cce09512569051dd653a93c885b3b232876478",
+      "dvc_md5": "454ba77a1f32932862c3a9f71ddb7c26",
+      "rows": 1293
+    },
+    "test": {
+      "path": "data/processed/test.csv",
+      "sha256": "869c4b2376a8e8125e0193717484f61c667c50c7f2df56df9b954478f5111e32",
+      "dvc_md5": "39f499fbcc40f8500725744b2b73e330",
+      "rows": 1294
+    }
+  },
+  "git_commit": "b13cb15c8ea487c8df4d9808b7c2eac3d328f974"
+}

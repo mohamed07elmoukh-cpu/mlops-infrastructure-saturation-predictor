@@ -1,10 +1,13 @@
 """Checks for model evaluation, lineage and feature leakage."""
 
 import sys
+import json
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -39,3 +42,19 @@ def test_training_inputs_have_verified_dataset_versions():
         assert len(frame) == versions[role]["rows"]
         assert len(versions[role]["sha256"]) == 64
         assert len(versions[role]["dvc_md5"]) == 32
+
+
+def test_saved_model_reproduces_reported_test_metrics():
+    with (ROOT / "reports/model_experiment.json").open(encoding="utf-8") as handle:
+        report = json.load(handle)
+    bundle = joblib.load(ROOT / report["model_path"])
+    assert bundle["features"] == report["features"] == FEATURES
+    assert bundle["dataset_versions"] == report["dataset_versions"]
+    assert bundle["git_commit"] == report["git_commit"]
+    test = pd.read_csv(ROOT / "data/processed/test.csv")
+    scores = bundle["model"].predict_proba(test[FEATURES])[:, 1]
+    actual = classification_metrics(test["saturation"], scores, bundle["threshold"])
+    for metric, value in report["test"].items():
+        assert actual[metric] == pytest.approx(value)
+    assert report["selected_model"] in report["candidates"]
+    assert len(report["candidates"]) == 2
