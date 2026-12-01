@@ -1,0 +1,124 @@
+{
+  "configuration_sha256": "15740267cebd1dd58f232941e41ce4501490ce2a43f963edbde5b489c07bf95d",
+  "split": {
+    "embargo_minutes": 15,
+    "omitted_rows_per_boundary": 6,
+    "available_rows": 8622
+  },
+  "datasets": {
+    "main": {
+      "path": "data/raw/server_metrics.csv",
+      "sha256": "aac23fa055b774800a33450b5bbb10f999fbed40eac2eb650c0610418cae0fe5",
+      "rows": 8634,
+      "columns": 8,
+      "first_timestamp": "2025-01-06T00:15:00",
+      "last_timestamp": "2025-02-04T23:40:00",
+      "class_counts": {
+        "0": 8392,
+        "1": 242
+      },
+      "positive_rate": 0.028029,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 6,
+        "latency_ms": 112
+      }
+    },
+    "stable": {
+      "path": "data/monitoring/stable_metrics.csv",
+      "sha256": "b6d2e7f11aa3df5c2c449709e040ef7a6e9870cf756d70ef12bb330990149ae9",
+      "rows": 2010,
+      "columns": 8,
+      "first_timestamp": "2025-02-05T00:15:00",
+      "last_timestamp": "2025-02-11T23:40:00",
+      "class_counts": {
+        "0": 1952,
+        "1": 58
+      },
+      "positive_rate": 0.028856,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 0,
+        "latency_ms": 25
+      }
+    },
+    "drift": {
+      "path": "data/monitoring/drift_metrics.csv",
+      "sha256": "6d22e236896460f3dc5d18b5573d562624a8f79ff1f28411bff9a83935a89ba9",
+      "rows": 2010,
+      "columns": 8,
+      "first_timestamp": "2025-02-12T00:15:00",
+      "last_timestamp": "2025-02-18T23:40:00",
+      "class_counts": {
+        "0": 1557,
+        "1": 453
+      },
+      "positive_rate": 0.225373,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 33,
+        "latency_ms": 216
+      }
+    },
+    "train": {
+      "path": "data/processed/train.csv",
+      "sha256": "0306696bd38e2bf46795aacf7e55c956194ef1a4a34f56163c1735bc9b54a45a",
+      "rows": 6035,
+      "columns": 8,
+      "first_timestamp": "2025-01-06T00:15:00",
+      "last_timestamp": "2025-01-26T23:05:00",
+      "class_counts": {
+        "0": 5866,
+        "1": 169
+      },
+      "positive_rate": 0.028003,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 6,
+        "latency_ms": 87
+      }
+    },
+    "validation": {
+      "path": "data/processed/validation.csv",
+      "sha256": "ba7d5d5f83ce0caee51218f397cce09512569051dd653a93c885b3b232876478",
+      "rows": 1293,
+      "columns": 8,
+      "first_timestamp": "2025-01-26T23:40:00",
+      "last_timestamp": "2025-01-31T11:20:00",
+      "class_counts": {
+        "0": 1266,
+        "1": 27
+      },
+      "positive_rate": 0.020882,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 0,
+        "latency_ms": 8
+      }
+    },
+    "test": {
+      "path": "data/processed/test.csv",
+      "sha256": "869c4b2376a8e8125e0193717484f61c667c50c7f2df56df9b954478f5111e32",
+      "rows": 1294,
+      "columns": 8,
+      "first_timestamp": "2025-01-31T11:55:00",
+      "last_timestamp": "2025-02-04T23:40:00",
+      "class_counts": {
+        "0": 1248,
+        "1": 46
+      },
+      "positive_rate": 0.035549,
+      "robust_outliers_vs_main": {
+        "cpu_usage": 0,
+        "ram_usage": 0,
+        "requests_per_sec": 0,
+        "latency_ms": 17
+      }
+    }
+  }
+}

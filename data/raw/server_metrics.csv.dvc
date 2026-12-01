@@ -1,0 +1,5 @@
+outs:
+- md5: 7a648bfaa85a91297f053c1820524557
+  size: 1153269
+  hash: md5
+  path: server_metrics.csv

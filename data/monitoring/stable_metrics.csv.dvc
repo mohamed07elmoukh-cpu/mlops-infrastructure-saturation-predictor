@@ -1,0 +1,5 @@
+outs:
+- md5: d9a05f025ccddcff860c0d237043a408
+  size: 268569
+  hash: md5
+  path: stable_metrics.csv

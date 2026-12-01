@@ -1,0 +1,26 @@
+simulation:
+  seed: 42
+  start_date: "2025-01-06 00:00:00"
+  duration_days: 30
+  monitoring_duration_days: 7
+  sampling_frequency: "5min"
+  saturation_threshold: 85.0
+  prediction_horizon_minutes: 15
+  trend_window_minutes: 15
+  spikes:
+    probability_per_observation: 0.006
+    min_duration_observations: 6
+    max_duration_observations: 14
+    min_extra_requests_per_sec: 100.0
+    max_extra_requests_per_sec: 170.0
+  drift:
+    traffic_multiplier: 1.7
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  embargo_minutes: 15
+quality:
+  max_requests_per_sec: 1000.0
+  max_latency_ms: 1000.0
+  modified_z_threshold: 6.0
