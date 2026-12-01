@@ -11,6 +11,7 @@ from pathlib import Path
 import joblib
 import mlflow
 import mlflow.data
+from mlflow.tracking import MlflowClient
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -37,6 +38,11 @@ else:
 
 FEATURES = METRIC_COLUMNS + ["cpu_trend"]
 EXPERIMENT_NAME = "server_cpu_saturation_15min"
+
+
+def tracking_uri(root: Path) -> str:
+    """Use a local SQLite store supported by current MLflow releases."""
+    return "sqlite:///" + (root / "mlflow.db").resolve().as_posix()
 
 
 def read_verified_data(root: Path, config_path: Path) -> tuple[dict, dict, dict]:
@@ -123,7 +129,12 @@ def run_experiment(root: Path = PROJECT_ROOT, config_path: Path | None = None) -
             for role, frame in frames.items()}
     revision = git_revision(root)
 
-    mlflow.set_tracking_uri((root / "mlruns").as_uri())
+    mlflow.set_tracking_uri(tracking_uri(root))
+    client = MlflowClient()
+    if client.get_experiment_by_name(EXPERIMENT_NAME) is None:
+        client.create_experiment(
+            EXPERIMENT_NAME, artifact_location=(root / "mlartifacts").as_uri()
+        )
     mlflow.set_experiment(EXPERIMENT_NAME)
     results = {}
     trained = {}
@@ -215,7 +226,7 @@ def run_experiment(root: Path = PROJECT_ROOT, config_path: Path | None = None) -
 
     report = {
         "experiment": EXPERIMENT_NAME,
-        "tracking_uri": (root / "mlruns").as_uri(),
+        "tracking_uri": tracking_uri(root),
         "git_commit": revision,
         "dataset_versions": versions,
         "features": FEATURES,

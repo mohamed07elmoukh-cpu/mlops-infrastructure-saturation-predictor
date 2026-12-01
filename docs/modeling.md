@@ -15,6 +15,6 @@ python src/train_model.py
 python -m pytest -q
 ```
 
-MLflow conserve les expériences localement dans `mlruns/`, sans serveur ou service cloud. Les données et le modèle binaire sont suivis par DVC. Le rapport JSON et les pointeurs DVC sont suivis par Git. Pour consulter les expériences dans l'interface MLflow, lancer `python -m mlflow ui --backend-store-uri ./mlruns` depuis le dépôt.
+MLflow conserve les expériences dans la base SQLite locale `mlflow.db` et les artefacts dans `mlartifacts/`, sans serveur ou service cloud. Les données et le modèle binaire sont suivis par DVC. Le rapport JSON et les pointeurs DVC sont suivis par Git. Pour consulter les expériences dans l'interface MLflow, lancer `python -m mlflow ui --backend-store-uri sqlite:///mlflow.db` depuis le dépôt.
 
 Pour prédire sur de nouvelles mesures, charger le fichier `joblib`, sélectionner les colonnes dans l'ordre `features`, appeler `predict_proba`, puis comparer la probabilité au `threshold` sauvegardé. Le seuil est dérivé d'un petit jeu de validation synthétique : sa performance sur des données réelles devra être réévaluée.
