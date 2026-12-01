@@ -5,3 +5,4 @@ mlruns/
 mlflow.db
 mlartifacts/
 state/
+reports/quality_gate.json

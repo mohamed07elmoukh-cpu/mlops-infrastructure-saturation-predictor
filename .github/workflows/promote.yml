@@ -1,0 +1,59 @@
+name: Promote candidate image
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Full main-branch commit SHA of a passing candidate image
+        required: true
+        type: string
+      confirmation:
+        description: Type PROMOTE to approve moving the champion image tag
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: production-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: inputs.confirmation == 'PROMOTE'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Validate candidate is from main
+        run: |
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch origin main
+          git merge-base --is-ancestor "$CANDIDATE_SHA" origin/main
+      - name: Log in to GitHub Container Registry
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Pull and inspect candidate
+        run: |
+          image="ghcr.io/$GITHUB_REPOSITORY:candidate-$CANDIDATE_SHA"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          docker pull "$image"
+          revision=$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")
+          test "$revision" = "$CANDIDATE_SHA"
+          docker run --rm -e CANDIDATE_SHA --entrypoint python "$image" -c 'import json,os; d=json.load(open("/app/serving/model_manifest.json")); assert d["alias_at_export"] == "candidate"; assert d["training_git_commit"] == os.environ["CANDIDATE_SHA"]'
+      - name: Promote the tested image without rebuilding
+        run: |
+          champion="ghcr.io/$GITHUB_REPOSITORY:champion"
+          release="ghcr.io/$GITHUB_REPOSITORY:release-$GITHUB_RUN_NUMBER"
+          docker tag "$IMAGE" "$champion"
+          docker tag "$IMAGE" "$release"
+          docker push "$release"
+          docker push "$champion"

@@ -24,3 +24,9 @@ quality:
   max_requests_per_sec: 1000.0
   max_latency_ms: 1000.0
   modified_z_threshold: 6.0
+quality_gate:
+  min_validation_average_precision: 0.75
+  min_test_average_precision: 0.75
+  min_test_recall: 0.70
+  min_test_f1: 0.70
+  min_test_positive_examples: 10

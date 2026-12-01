@@ -70,7 +70,8 @@ def main() -> None:
     destination.mkdir(parents=True, exist_ok=True)
     for name, part in parts.items():
         path = destination / f"{name}.csv"
-        part.to_csv(path, index=False, date_format="%Y-%m-%d %H:%M:%S")
+        part.to_csv(path, index=False, date_format="%Y-%m-%d %H:%M:%S",
+                    lineterminator="\r\n")
         print(f"{name}: {len(part)} rows, {part.timestamp.min()} to {part.timestamp.max()}, "
               f"positive={int(part.saturation.sum())}; saved {path}")
     frequency = pd.Timedelta(simulation["sampling_frequency"])

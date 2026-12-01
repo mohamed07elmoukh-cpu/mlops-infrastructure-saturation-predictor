@@ -254,7 +254,8 @@ def main() -> None:
         verify_dataset(frame, config)
         path = destinations[name]
         path.parent.mkdir(parents=True, exist_ok=True)
-        frame.to_csv(path, index=False, date_format="%Y-%m-%d %H:%M:%S")
+        frame.to_csv(path, index=False, date_format="%Y-%m-%d %H:%M:%S",
+                     lineterminator="\r\n")
         print(f"Saved: {path}")
         print_report(name, frame)
 
