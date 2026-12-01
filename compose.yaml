@@ -3,8 +3,75 @@ services:
     build: .
     ports:
       - "8000:8000"
+    environment:
+      DRIFT_SUMMARY_PATH: /app/drift/summary.json
     volumes:
       - feedback_state:/app/state
+      - ./reports/drift:/app/drift:ro
+  prometheus:
+    image: prom/prometheus:v3.7.3@sha256:49214755b6153f90a597adcbff0252cc61069f8ab69ce8411285cd4a560e8038
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      api:
+        condition: service_healthy
+  grafana:
+    image: grafana/grafana:12.3.0@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+  drift-monitor:
+    profiles: [monitoring]
+    build:
+      context: .
+      dockerfile: Dockerfile.monitoring
+    volumes:
+      - feedback_state:/app/state
+      - ./reports/drift:/app/reports/drift
+    depends_on:
+      api:
+        condition: service_healthy
+  drift-watch:
+    profiles: [monitoring]
+    build:
+      context: .
+      dockerfile: Dockerfile.monitoring
+    command:
+      - python
+      - src/monitor_drift.py
+      - --source
+      - api
+      - --db
+      - /app/state/feedback.db
+      - --output-dir
+      - /app/reports/drift
+      - --interval-seconds
+      - "300"
+    restart: unless-stopped
+    volumes:
+      - feedback_state:/app/state
+      - ./reports/drift:/app/reports/drift
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   feedback_state:
+  prometheus_data:
+  grafana_data:

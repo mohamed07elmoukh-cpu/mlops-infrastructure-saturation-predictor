@@ -6,7 +6,7 @@ Le workflow [`.github/workflows/ci-candidate.yml`](../.github/workflows/ci-candi
 flowchart LR
   A[Push / pull request] --> B[Génération et découpage]
   B --> C[Versions DVC et validation]
-  C --> D[Tests des données et de l'API]
+  C --> D[Rapports Evidently et tests des données et de l'API]
   D --> E[Entraînement de deux modèles]
   E --> F{Quality gate}
   F -->|Rejet| X[Arrêt du pipeline]
@@ -18,7 +18,7 @@ flowchart LR
 
 Le runner régénère les six CSV à partir de `params.yaml`. Aucun stockage DVC distant n'est nécessaire : DVC enregistre des empreintes **locales au runner**, puis `src/verify_reproducibility.py` reconstruit les six CSV en mémoire et vérifie leurs empreintes octet par octet sur cet environnement. Les empreintes et les rapports sont conservés dans l'artefact du run GitHub Actions pendant 14 jours. Les calculs flottants peuvent donner des octets différents entre Windows et Linux ; les pointeurs DVC du dépôt local Windows ne sont donc pas imposés au runner Ubuntu. Les versions utilisées dans chaque entraînement sont enregistrées dans MLflow et `reports/model_experiment.json` du run.
 
-`src/validate_data.py` vérifie le schéma, les valeurs aberrantes, les classes et les frontières chronologiques. Les tests automatisés précèdent et suivent l'entraînement. Le gate `src/quality_gate.py` applique les seuils fixés dans `params.yaml` : average precision de validation et de test ≥ 0,75 ; rappel et F1 de test ≥ 0,70 ; au moins 10 saturations dans le test. Un échec arrête le pipeline avant le build Docker.
+`src/validate_data.py` vérifie le schéma, les valeurs aberrantes, les classes et les frontières chronologiques. `src/monitor_drift.py` produit ensuite les rapports Evidently pour les jeux stable et dérivé ; leurs résumés JSON sont ajoutés à l'artefact du run. Les tests automatisés précèdent et suivent l'entraînement. Le gate `src/quality_gate.py` applique les seuils fixés dans `params.yaml` : average precision de validation et de test ≥ 0,75 ; rappel et F1 de test ≥ 0,70 ; au moins 10 saturations dans le test. Un échec arrête le pipeline avant le build Docker.
 
 Après acceptation, le meilleur modèle du run est exporté comme **candidat non enregistré** (`version: 0` dans `/model-info`), puis testé dans l'image Docker. Sur un push vers `main`, l'image est publiée dans GHCR avec le tag immuable `candidate-<SHA du commit>`. Une pull request construit et teste l'image sans la publier. L'artefact GitHub contient le bundle, les rapports et les pointeurs DVC du runner.
 

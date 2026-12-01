@@ -42,7 +42,8 @@ jobs:
       - name: Validate data and run pre-training tests
         run: |
           python src/validate_data.py
-          python -m pytest -q tests/test_generate_dataset.py tests/test_data_quality.py tests/test_model_registry.py tests/test_api.py
+          python src/monitor_drift.py --source all
+          python -m pytest -q tests/test_generate_dataset.py tests/test_data_quality.py tests/test_model_registry.py tests/test_api.py tests/test_monitoring.py
       - name: Train and compare two models
         run: python src/train_model.py
       - name: Quality gate
@@ -63,6 +64,9 @@ jobs:
             reports/data_quality.json
             reports/model_experiment.json
             reports/quality_gate.json
+            reports/drift/summary.json
+            reports/drift/stable.json
+            reports/drift/drift.json
             data/raw/server_metrics.csv.dvc
             data/monitoring/stable_metrics.csv.dvc
             data/monitoring/drift_metrics.csv.dvc

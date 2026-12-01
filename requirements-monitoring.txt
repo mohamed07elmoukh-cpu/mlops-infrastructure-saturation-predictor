@@ -1,0 +1,4 @@
+numpy==1.26.4
+pandas==3.0.3
+PyYAML==6.0.3
+evidently==0.7.19

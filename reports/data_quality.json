@@ -1,5 +1,5 @@
 {
-  "configuration_sha256": "0babcb232a3a3e4eb3b2c86f234eef3936b7a04f8f8f9ef32b16dedca8e777e7",
+  "configuration_sha256": "ffe2992756a102624ec20b529cc0ba053c402fc380343d0856a72fb9f47bf1dc",
   "split": {
     "embargo_minutes": 15,
     "omitted_rows_per_boundary": 6,

@@ -123,3 +123,20 @@ def test_corrupt_model_is_rejected_at_startup(tmp_path):
     with pytest.raises(ValueError, match="checksum"):
         with TestClient(create_app(bad_serving, tmp_path / "feedback.db")):
             pass
+
+
+def test_metrics_include_evidently_summary(tmp_path):
+    summary = tmp_path / "summary.json"
+    summary.write_text(json.dumps({"batches": {
+        "stable": {"drift_share": 0.1667, "drift_detected": False},
+        "drift": {"drift_share": 0.8333, "drift_detected": True},
+    }}), encoding="utf-8")
+    with TestClient(create_app(SERVING, tmp_path / "feedback.db", summary)) as client:
+        metrics = client.get("/metrics").text
+        assert 'saturation_data_drift_share{source="stable"} 0.1667' in metrics
+        assert 'saturation_data_drift_detected{source="drift"} 1.0' in metrics
+        assert "saturation_drift_report_valid 1.0" in metrics
+        summary.write_text("invalid", encoding="utf-8")
+        invalid_metrics = client.get("/metrics").text
+        assert "saturation_drift_report_valid 0.0" in invalid_metrics
+        assert 'saturation_data_drift_share{source="stable"}' not in invalid_metrics

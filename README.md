@@ -19,5 +19,6 @@ L'API est disponible sur `http://localhost:8000` ; la documentation interactive 
 - [Versions et alias du registre MLflow](docs/model_registry.md)
 - [Dictionnaire de données](docs/data_dictionary.md)
 - [Pipeline CI/CD et promotion](docs/ci_cd.md)
+- [Prometheus, Grafana et rapports Evidently](docs/monitoring.md)
 
 Les fichiers `.dvc` suivent les datasets et le modèle d'entraînement. Le cache DVC et la base MLflow sont locaux ; leurs données ne sont pas publiées dans Git. Le petit export `serving/model.joblib` permet de construire l'image Docker directement depuis le dépôt.

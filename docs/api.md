@@ -48,7 +48,7 @@ Les six valeurs sont obligatoires et validées avant l'inférence. `saturation` 
 
 `observed_at` est facultatif mais doit contenir un fuseau horaire s'il est fourni. Un identifiant inconnu renvoie 404 et un second feedback pour la même prédiction renvoie 409. Les prédictions et les retours sont enregistrés dans `state/feedback.db` sur l'hôte ou dans le volume Docker `feedback_state`. Ils survivent au redémarrage du conteneur avec ce volume.
 
-Les métriques comprennent `saturation_predictions_total`, `saturation_feedback_total`, `saturation_prediction_duration_seconds` et `saturation_model_info`. Les compteurs Prometheus repartent à zéro quand le processus redémarre ; les lignes SQLite restent conservées.
+Les métriques comprennent `saturation_predictions_total`, `saturation_feedback_total`, `saturation_prediction_duration_seconds`, `saturation_model_info` et, lorsqu'un rapport Evidently existe, les jauges de dérive des variables. Les compteurs Prometheus repartent à zéro quand le processus redémarre ; les lignes SQLite restent conservées. Voir [le guide de monitoring](monitoring.md) pour Prometheus et Grafana.
 
 Pour exécuter sans Docker :
 

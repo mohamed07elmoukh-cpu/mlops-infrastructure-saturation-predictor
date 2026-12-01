@@ -6,3 +6,5 @@ mlflow.db
 mlartifacts/
 state/
 reports/quality_gate.json
+reports/drift/api.html
+reports/drift/api.json

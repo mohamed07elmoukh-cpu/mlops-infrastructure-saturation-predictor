@@ -30,3 +30,7 @@ quality_gate:
   min_test_recall: 0.70
   min_test_f1: 0.70
   min_test_positive_examples: 10
+monitoring:
+  drift_share_threshold: 0.5
+  min_production_rows: 50
+  max_production_rows: 2010

@@ -1,0 +1,101 @@
+{
+  "reference_sha256": "0aebfa1f08f191dcdc2109c50bbc01231bbb708f492db8c565d11453319bbaf9",
+  "batches": {
+    "stable": {
+      "drifted_features": 1,
+      "total_features": 6,
+      "drift_share": 0.16666666666666666,
+      "drift_detected": false,
+      "features": {
+        "cpu_usage": {
+          "score": 0.04239757590435891,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        },
+        "ram_usage": {
+          "score": 0.06660361164417851,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        },
+        "disk_usage": {
+          "score": 3.7194772299445455,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "requests_per_sec": {
+          "score": 0.03683879409995323,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        },
+        "latency_ms": {
+          "score": 0.0314655857922749,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        },
+        "cpu_trend": {
+          "score": 0.039516935226260104,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        }
+      },
+      "rows": 2010,
+      "reference_rows": 6035,
+      "current_sha256": "075e3113ec3c872210883f34409f735150cd3156556c443b0353c7d6ea56ca0e",
+      "latest_observation": "2025-02-11 23:40:00"
+    },
+    "drift": {
+      "drifted_features": 5,
+      "total_features": 6,
+      "drift_share": 0.8333333333333334,
+      "drift_detected": true,
+      "features": {
+        "cpu_usage": {
+          "score": 1.1892029055483706,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "ram_usage": {
+          "score": 1.4796879978737412,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "disk_usage": {
+          "score": 4.86687588824337,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "requests_per_sec": {
+          "score": 1.1862015338697198,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "latency_ms": {
+          "score": 1.3367419184101645,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": true
+        },
+        "cpu_trend": {
+          "score": 0.05864542817004726,
+          "threshold": 0.1,
+          "method": "Wasserstein distance (normed)",
+          "drifted": false
+        }
+      },
+      "rows": 2010,
+      "reference_rows": 6035,
+      "current_sha256": "ae5dab54416ea37854bdac377a2bd393a3c6850c78fe48e882d3562fd1344320",
+      "latest_observation": "2025-02-18 23:40:00"
+    }
+  }
+}
