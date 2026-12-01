@@ -148,7 +148,7 @@ def run_drift(source: str, root: Path = PROJECT_ROOT, db: Path | None = None,
     result = extract_summary(snapshot.dict(), config["drift_share_threshold"])
     result.update({"rows": len(current), "reference_rows": len(reference),
                    "current_sha256": current_hash, "latest_observation": last_time})
-    output_dir = output_dir or root / "reports/drift"
+    output_dir = output_dir or root / ("state/drift" if source == "api" else "reports/drift")
     output_dir.mkdir(parents=True, exist_ok=True)
     snapshot.save_html(str(output_dir / f"{source}.html"))
     snapshot.save_json(str(output_dir / f"{source}.json"))
@@ -160,7 +160,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=("all", "stable", "drift", "api"), default="all")
     parser.add_argument("--db", type=Path, default=PROJECT_ROOT / "state/feedback.db")
-    parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "reports/drift")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--interval-seconds", type=int, default=0,
                         help="Repeat production checks at this interval; 0 runs once")
     args = parser.parse_args()

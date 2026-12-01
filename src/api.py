@@ -24,6 +24,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SERVING_DIR = Path(os.getenv("SERVING_DIR", str(PROJECT_ROOT / "serving")))
 DEFAULT_FEEDBACK_DB = Path(os.getenv("FEEDBACK_DB_PATH", str(PROJECT_ROOT / "state/feedback.db")))
 DEFAULT_DRIFT_SUMMARY = Path(os.getenv("DRIFT_SUMMARY_PATH", str(PROJECT_ROOT / "reports/drift/summary.json")))
+DEFAULT_RUNTIME_DRIFT_SUMMARY = Path(os.getenv(
+    "DRIFT_RUNTIME_SUMMARY_PATH", str(PROJECT_ROOT / "state/drift/summary.json")))
 
 
 class PredictionRequest(BaseModel):
@@ -157,11 +159,13 @@ class PredictionStore:
 
 def create_app(serving_dir: Path = DEFAULT_SERVING_DIR,
                feedback_db: Path = DEFAULT_FEEDBACK_DB,
-               drift_summary: Path = DEFAULT_DRIFT_SUMMARY) -> FastAPI:
+               drift_summary: Path = DEFAULT_DRIFT_SUMMARY,
+               runtime_drift_summary: Path = DEFAULT_RUNTIME_DRIFT_SUMMARY) -> FastAPI:
     """Create an isolated app so tests can use temporary SQLite files."""
     serving_dir = Path(serving_dir)
     feedback_db = Path(feedback_db)
     drift_summary = Path(drift_summary)
+    runtime_drift_summary = Path(runtime_drift_summary)
     registry = CollectorRegistry()
     predictions = Counter(
         "saturation_predictions_total", "Predictions by predicted class", ["prediction"],
@@ -192,7 +196,7 @@ def create_app(serving_dir: Path = DEFAULT_SERVING_DIR,
     )
     for predicted_class in ("0", "1"):
         predictions.labels(predicted_class).inc(0)
-    for correct in ("0", "1"):
+    for correct in ("false", "true"):
         feedback.labels(correct).inc(0)
 
     def refresh_drift_metrics() -> None:
@@ -200,10 +204,16 @@ def create_app(serving_dir: Path = DEFAULT_SERVING_DIR,
         drift_detected.clear()
         try:
             summary = json.loads(drift_summary.read_text(encoding="utf-8"))
-            for source, batch in summary["batches"].items():
+            batches = dict(summary["batches"])
+            if runtime_drift_summary.is_file():
+                runtime = json.loads(runtime_drift_summary.read_text(encoding="utf-8"))
+                if runtime["reference_sha256"] != summary["reference_sha256"]:
+                    raise ValueError("Runtime drift report uses a different reference dataset")
+                batches.update(runtime["batches"])
+            for source, batch in batches.items():
                 drift_share.labels(source).set(float(batch["drift_share"]))
                 drift_detected.labels(source).set(int(batch["drift_detected"]))
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             drift_report_valid.set(0)
         else:
             drift_report_valid.set(1)

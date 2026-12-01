@@ -131,7 +131,8 @@ def test_metrics_include_evidently_summary(tmp_path):
         "stable": {"drift_share": 0.1667, "drift_detected": False},
         "drift": {"drift_share": 0.8333, "drift_detected": True},
     }}), encoding="utf-8")
-    with TestClient(create_app(SERVING, tmp_path / "feedback.db", summary)) as client:
+    with TestClient(create_app(SERVING, tmp_path / "feedback.db", summary,
+                               tmp_path / "runtime.json")) as client:
         metrics = client.get("/metrics").text
         assert 'saturation_data_drift_share{source="stable"} 0.1667' in metrics
         assert 'saturation_data_drift_detected{source="drift"} 1.0' in metrics
@@ -140,3 +141,27 @@ def test_metrics_include_evidently_summary(tmp_path):
         invalid_metrics = client.get("/metrics").text
         assert "saturation_drift_report_valid 0.0" in invalid_metrics
         assert 'saturation_data_drift_share{source="stable"}' not in invalid_metrics
+
+
+def test_metrics_merge_runtime_drift_without_changing_reference(tmp_path):
+    reference = tmp_path / "reference.json"
+    runtime = tmp_path / "runtime.json"
+    reference.write_text(json.dumps({
+        "reference_sha256": "abc", "batches": {
+            "stable": {"drift_share": 0.1667, "drift_detected": False},
+        },
+    }), encoding="utf-8")
+    runtime.write_text(json.dumps({
+        "reference_sha256": "abc", "batches": {
+            "api": {"drift_share": 0.5, "drift_detected": True},
+        },
+    }), encoding="utf-8")
+    with TestClient(create_app(SERVING, tmp_path / "feedback.db", reference, runtime)) as client:
+        metrics = client.get("/metrics").text
+        assert 'saturation_data_drift_share{source="stable"} 0.1667' in metrics
+        assert 'saturation_data_drift_share{source="api"} 0.5' in metrics
+        runtime.write_text(json.dumps({"reference_sha256": "different", "batches": {}}),
+                           encoding="utf-8")
+        invalid_metrics = client.get("/metrics").text
+        assert "saturation_drift_report_valid 0.0" in invalid_metrics
+        assert 'saturation_data_drift_share{source="api"}' not in invalid_metrics

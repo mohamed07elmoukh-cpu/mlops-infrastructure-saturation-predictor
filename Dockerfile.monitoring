@@ -9,7 +9,7 @@ RUN python -m pip install --no-cache-dir -r requirements-monitoring.txt
 
 COPY params.yaml /app/params.yaml
 COPY src/generate_dataset.py src/split_dataset.py src/monitor_drift.py /app/src/
-RUN mkdir -p /app/state /app/reports/drift && chown -R 10001:10001 /app
+RUN mkdir -p /app/state /app/drift-runtime && chown -R 10001:10001 /app
 USER 10001
 
-CMD ["python", "src/monitor_drift.py", "--source", "api", "--db", "/app/state/feedback.db", "--output-dir", "/app/reports/drift"]
+CMD ["python", "src/monitor_drift.py", "--source", "api", "--db", "/app/state/feedback.db", "--output-dir", "/app/drift-runtime"]

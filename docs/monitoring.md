@@ -13,7 +13,17 @@ docker compose up -d --build
 | Prometheus | `http://localhost:9090` | Collecte toutes les 15 secondes |
 | Grafana | `http://localhost:3000` | Dashboard provisionné automatiquement |
 
-Le dashboard **Saturation CPU — service et dérive** se trouve dans le dossier Grafana `MLOps`. Il affiche la disponibilité de l'API, le modèle chargé, le volume et le débit de prédictions, la latence p95, les feedbacks et les résultats de dérive Evidently. Prometheus conserve sept jours de mesures dans un volume Docker. Grafana utilise aussi un volume pour ses données. Le nom d'utilisateur Grafana est `admin` ; changer son mot de passe via `GRAFANA_ADMIN_PASSWORD` avant le premier démarrage. Prometheus et Grafana sont exposés uniquement sur `127.0.0.1`.
+Le dashboard **Saturation CPU — service et dérive** se trouve dans le dossier Grafana `MLOps`. Il affiche la disponibilité de l'API, le modèle chargé, les prédictions cumulées, la latence p95, les feedbacks et les résultats de dérive Evidently. Prometheus conserve sept jours de mesures dans un volume Docker. Grafana utilise aussi un volume pour ses données. Le nom d'utilisateur Grafana est `admin` ; changer son mot de passe via `GRAFANA_ADMIN_PASSWORD` avant le premier démarrage. Prometheus et Grafana sont exposés uniquement sur `127.0.0.1`.
+
+### Voir des courbes dans l'environnement de démonstration
+
+Les courbes de prédictions, de latence et de feedback restent à zéro tant que personne n'appelle l'API. La commande suivante envoie 120 requêtes synthétiques, espacées de 0,25 seconde, avec des données stables puis dérivées puis stables. Elle envoie aussi des résultats **synthétiques** à `/feedback` pour la démonstration :
+
+```powershell
+python src/generate_demo_traffic.py
+```
+
+Actualiser ensuite Grafana sur `http://localhost:3000/d/saturation-observability`. Le panneau des prédictions et celui des feedbacks affichent des compteurs cumulés ; la latence p95 affiche une mesure sur cinq minutes et une mesure cumulée. Le trafic de démonstration est enregistré dans la base locale de l'API : ne pas lancer cette commande contre un service réel. Les graphiques reflètent la période choisie en haut à droite de Grafana.
 
 ## Rapports Evidently
 
@@ -44,6 +54,6 @@ Pour lancer un contrôle ponctuel :
 docker compose --profile monitoring run --rm drift-monitor
 ```
 
-Le contrôle utilise au plus les 2 010 dernières prédictions et exige au moins 50 observations. Si la base est encore trop petite, la commande ponctuelle s'arrête avec un message explicite ; `drift-watch` attend le prochain cycle. Le rapport crée `reports/drift/api.html` et `api.json` localement ; ces fichiers ne sont pas versionnés dans Git, car ils peuvent contenir des informations sur l'activité réelle. Le fichier `reports/drift/summary.json` alimente les jauges `saturation_data_drift_share` et `saturation_data_drift_detected` de l'API au prochain scrape Prometheus. La mise à jour du résumé est atomique.
+Le contrôle utilise au plus les 2 010 dernières prédictions et exige au moins 50 observations. Si la base est encore trop petite, la commande ponctuelle s'arrête avec un message explicite ; `drift-watch` attend le prochain cycle. Le rapport crée `state/drift/api.html`, `api.json` et `summary.json` localement. Ce répertoire est exclu de Git, car il contient l'activité reçue par l'API. Le service lit à la fois le résumé versionné des jeux synthétiques dans `reports/drift/summary.json` et le résumé local de l'API dans `state/drift/summary.json`, puis expose les jauges `saturation_data_drift_share` et `saturation_data_drift_detected` au prochain scrape Prometheus. La mise à jour des résumés est atomique.
 
 La dérive des variables n'établit pas à elle seule une baisse de performance. Les feedbacks enregistrés par `/feedback` restent nécessaires pour évaluer les erreurs réelles du modèle.
