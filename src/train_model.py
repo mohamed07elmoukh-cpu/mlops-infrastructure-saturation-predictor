@@ -148,6 +148,9 @@ def run_experiment(root: Path = PROJECT_ROOT, config_path: Path | None = None) -
                 "dataset_train_dvc_md5": versions["train"]["dvc_md5"],
                 "dataset_validation_dvc_md5": versions["validation"]["dvc_md5"],
                 "dataset_test_dvc_md5": versions["test"]["dvc_md5"],
+                "dataset_train_sha256": versions["train"]["sha256"],
+                "dataset_validation_sha256": versions["validation"]["sha256"],
+                "dataset_test_sha256": versions["test"]["sha256"],
             })
             mlflow.log_params({
                 "model_type": name,
@@ -166,7 +169,7 @@ def run_experiment(root: Path = PROJECT_ROOT, config_path: Path | None = None) -
                 mlflow.log_input(
                     mlflow.data.from_pandas(
                         frames[role], source=(root / DATASETS[role]).as_uri(),
-                        name=role, digest=versions[role]["sha256"],
+                        name=role, digest=versions[role]["dvc_md5"],
                     ),
                     context="training" if role == "train" else "validation",
                 )
@@ -212,7 +215,7 @@ def run_experiment(root: Path = PROJECT_ROOT, config_path: Path | None = None) -
         mlflow.log_input(
             mlflow.data.from_pandas(
                 frames["test"], source=(root / DATASETS["test"]).as_uri(),
-                name="test", digest=versions["test"]["sha256"],
+                name="test", digest=versions["test"]["dvc_md5"],
             ), context="test",
         )
         mlflow.log_metrics({f"test_{key}": value for key, value in test_metrics.items()})
