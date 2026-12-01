@@ -1,6 +1,6 @@
 {
   "selected_model": "Logistic Regression",
-  "run_id": "2b2670ff70b747adbd757e3b688e288b",
+  "run_id": "6160c276a60f4e51b7fef426e62af69f",
   "threshold": 0.9597890606962081,
   "features": [
     "cpu_usage",
@@ -30,5 +30,5 @@
       "rows": 1294
     }
   },
-  "git_commit": "b13cb15c8ea487c8df4d9808b7c2eac3d328f974"
+  "git_commit": "aab3a2d3d3f95891f4de1a5bc7b3c6e1b1d482ef"
 }

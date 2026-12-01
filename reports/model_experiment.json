@@ -1,7 +1,7 @@
 {
   "experiment": "server_cpu_saturation_15min",
   "tracking_uri": "sqlite:///C:/Users/moham/Desktop/mlops/mlops-infrastructure-saturation-predictor/mlflow.db",
-  "git_commit": "b13cb15c8ea487c8df4d9808b7c2eac3d328f974",
+  "git_commit": "aab3a2d3d3f95891f4de1a5bc7b3c6e1b1d482ef",
   "dataset_versions": {
     "train": {
       "path": "data/processed/train.csv",
@@ -33,7 +33,7 @@
   "selection_rule": "Highest validation average precision; F1 tie-break",
   "candidates": {
     "Logistic Regression": {
-      "run_id": "2b2670ff70b747adbd757e3b688e288b",
+      "run_id": "6160c276a60f4e51b7fef426e62af69f",
       "threshold": 0.9597890606962081,
       "validation": {
         "average_precision": 0.9744256380815517,
@@ -48,7 +48,7 @@
       }
     },
     "Random Forest": {
-      "run_id": "a79587ec08044b79b95d73f91811be72",
+      "run_id": "f818d85c8fd14a3eb75e99ee0618f361",
       "threshold": 0.610038650359405,
       "validation": {
         "average_precision": 0.9390871083497032,
@@ -64,7 +64,7 @@
     }
   },
   "selected_model": "Logistic Regression",
-  "selected_run_id": "2b2670ff70b747adbd757e3b688e288b",
+  "selected_run_id": "6160c276a60f4e51b7fef426e62af69f",
   "test": {
     "average_precision": 0.942984007486311,
     "roc_auc": 0.9932936176142697,
